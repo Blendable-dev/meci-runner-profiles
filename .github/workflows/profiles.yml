@@ -1,0 +1,64 @@
+# Records what a job sees on each GitHub-hosted image MeCI matches, and
+# commits profiles/<image>.json when it changed. Runs daily; public repo, so
+# hosted minutes are free. MeCI's own scheduled job reads these files and
+# proposes them to its repo (no token crosses repos).
+name: Profiles
+on:
+  schedule:
+    - cron: "41 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: profiles
+  cancel-in-progress: false
+
+jobs:
+  profile:
+    strategy:
+      fail-fast: false
+      matrix:
+        image: [ubuntu-24.04, ubuntu-26.04, macos-15, macos-26, windows-2025]
+    runs-on: ${{ matrix.image }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Record the profile
+        shell: bash
+        run: |
+          py=python3; command -v python3 >/dev/null || py=python
+          "$py" -I scripts/profile.py > "${{ matrix.image }}.json"
+          "$py" -c 'import json,sys; d=json.load(open(sys.argv[1])); print(d["image"], len(d["commands"]), "commands")' "${{ matrix.image }}.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: profile-${{ matrix.image }}
+          path: ${{ matrix.image }}.json
+          retention-days: 7
+
+  commit:
+    needs: profile
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: new
+          pattern: profile-*
+          merge-multiple: true
+      - name: Commit changed profiles
+        run: |
+          mkdir -p profiles
+          cp new/*.json profiles/ 2>/dev/null || { echo "No profiles recorded."; exit 1; }
+          git add profiles
+          if git diff --cached --quiet; then
+            echo "Profiles unchanged."
+            exit 0
+          fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "Update hosted runner profiles"
+          git push
