@@ -3,7 +3,7 @@
  "image": {
   "os": "macos",
   "image_os": "macos15",
-  "image_version": "20261130.0572.1",
+  "image_version": "20261207.0585.1",
   "arch": "arm64"
  },
  "commands": {
