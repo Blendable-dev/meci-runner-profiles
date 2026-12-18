@@ -3,7 +3,7 @@
  "image": {
   "os": "macos",
   "image_os": "macos15",
-  "image_version": "20261207.0585.1",
+  "image_version": "20261215.0602.1",
   "arch": "arm64"
  },
  "commands": {
@@ -1702,8 +1702,8 @@
   "EDGEWEBDRIVER": "/usr/local/share/edge_driver",
   "GECKOWEBDRIVER": "/opt/homebrew/opt/geckodriver/bin",
   "GOROOT_1_25_ARM64": "/Users/runner/hostedtoolcache/go/1.25.14/arm64",
-  "GOROOT_1_26_ARM64": "/Users/runner/hostedtoolcache/go/1.26.11/arm64",
-  "GOROOT_1_27_ARM64": "/Users/runner/hostedtoolcache/go/1.27.4/arm64",
+  "GOROOT_1_26_ARM64": "/Users/runner/hostedtoolcache/go/1.26.12/arm64",
+  "GOROOT_1_27_ARM64": "/Users/runner/hostedtoolcache/go/1.27.5/arm64",
   "JAVA_HOME": "/Users/runner/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-100000002.0/arm64/Contents/Home/",
   "JAVA_HOME_11_arm64": "/Users/runner/hostedtoolcache/Java_Temurin-Hotspot_jdk/11.0.33-100000001/arm64/Contents/Home/",
   "JAVA_HOME_17_arm64": "/Users/runner/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-100000002/arm64/Contents/Home/",
