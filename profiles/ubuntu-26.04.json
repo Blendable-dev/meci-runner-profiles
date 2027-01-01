@@ -3,7 +3,7 @@
  "image": {
   "os": "linux",
   "image_os": "ubuntu26",
-  "image_version": "20261214.36.1",
+  "image_version": "20261220.41.1",
   "arch": "x86_64"
  },
  "commands": {
@@ -1820,7 +1820,7 @@
   "pg_archivecleanup": "apt:postgresql-common",
   "pg_backupcluster": "apt:postgresql-common",
   "pg_basebackup": "apt:postgresql-client-common",
-  "pg_config": "apt:libpq-dev",
+  "pg_config": "apt:postgresql-common",
   "pg_config.libpq-dev": "system",
   "pg_conftool": "apt:postgresql-common",
   "pg_createcluster": "apt:postgresql-common",
